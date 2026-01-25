@@ -1,0 +1,116 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-background: #000000;
+  --color-surface-carbon: #050505;
+  --color-surface-gunmetal: #0A0A0A;
+
+  --color-card: #0D0D0D;
+  --color-iron: #121212;
+  --color-graphite: #1A1A1A;
+  --color-sidebar: #020202;
+
+  --color-primary: #FFFFFF;
+  --color-primary-ice: #F8F8F8;
+
+  /* Strict Enterprise Accents (Grey/White) */
+  --color-accent-aura: rgba(255, 255, 255, 0.05);
+  --color-accent-bright: #FFFFFF;
+
+  --color-text-primary: #FFFFFF;
+  --color-text-normal: #EDEDED;
+  --color-text-cool: #888888;
+  --color-text-steel: #555555;
+
+  --font-sans: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --font-display: "Inter", sans-serif;
+
+  --shadow-hud-glow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+@layer base {
+
+  html,
+  body,
+  #root {
+    @apply h-full overflow-hidden;
+  }
+
+  body {
+    @apply bg-background text-text-normal font-sans antialiased;
+    /* Subtle industrial background instead of grid */
+    background-image: radial-gradient(circle at 50% 10%, #111111 0%, #000000 100%);
+    height: 100vh;
+    width: 100vw;
+  }
+}
+
+/* Enterprise SaaS Primitives */
+
+.hud-panel {
+  @apply relative overflow-hidden bg-card/40 backdrop-blur-md border border-white/5;
+  box-shadow: var(--shadow-hud-glow);
+}
+
+/* Expandable panels for AI reasoning as requested */
+.ai-panel {
+  @apply border-l-2 border-white/20 pl-4 py-2 hover:border-white transition-colors cursor-pointer;
+}
+
+/* Custom Scrollbar - Even cleaner */
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.1) transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 3px;
+  height: 3px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 0;
+  /* Sharp design */
+  transition: background 0.3s;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Utilities */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+body {
+  scrollbar-gutter: stable;
+}
+
+.scan-line {
+  /* Toned down scan line for a more professional feel */
+  @apply absolute w-full h-[1px] bg-white/5 pointer-events-none z-10;
+  animation: scan 8s linear infinite;
+}
+
+@keyframes scan {
+  from {
+    top: -5%;
+  }
+
+  to {
+    top: 105%;
+  }
+}
