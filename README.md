@@ -56,4 +56,4 @@ Advanced analytics dashboard
 
 Gokularam M
 Computer Science Engineering Student
-AI & Full-Stack Developer
+
